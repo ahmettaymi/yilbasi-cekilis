@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yılbaşı Çekilişi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Inline&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a Girne casino on New Year's Eve, loud, warm, a little dangerous
+   IDEA a real one-armed bandit, dressed for Christmas: velvet, gold trim, chasing bulbs, candy-cane lever
+   PICTURE the slot cabinet itself, three 3D reels of the five friends, the lever you drag down
+   COLOUR burgundy velvet ground, casino gold, neon pink, Christmas green, snow white
+   TYPE Bungee Inline marquee + Bungee labels + Sora text
+   LAYOUT title, "who are you" chips, cabinet with lever at right, result card; phone stacks the same order */
+:root{color-scheme:dark;--bg:#22040f;--bg2:#3b0719;--ink:#fff4e6;--dim:#e8bfc8;--gold:#ffcc4d;--gold2:#c98a12;--pink:#ff2e88;--green:#18c46d;--red:#e0182d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(120% 70% at 50% 0%,#5a0b25 0%,var(--bg) 60%,#140209 100%) fixed;background-color:var(--bg);color:var(--ink);font:16px/1.5 Sora,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+#snow,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snow{z-index:0}
+#fx{z-index:50}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:22px max(16px,4vw) 48px}
+h1{font:400 clamp(34px,8vw,56px)/1.02 "Bungee Inline",Bungee,sans-serif;margin:6px 0 4px;text-align:center;color:#fff;text-shadow:0 0 6px #fff,0 0 14px var(--pink),0 0 28px var(--pink),0 0 48px #ff2e8866;animation:flick 6s infinite}
+.sub{text-align:center;color:var(--dim);margin:0 0 20px;font-size:16px}
+.sub b{color:var(--gold)}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}}
+h2{font:400 18px/1.2 Bungee,sans-serif;margin:0 0 12px;color:var(--gold);text-align:center;letter-spacing:.01em}
+.who{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:26px}
+.chip{appearance:none;border:2px solid #ffffff22;background:linear-gradient(#ffffff10,#ffffff04);color:var(--ink);border-radius:18px;padding:12px 6px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 13px/1.2 Sora,sans-serif;text-align:center;min-height:44px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.chip:hover{transform:translateY(-3px);border-color:var(--gold)}
+.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chip[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 24px #ffcc4d88;background:linear-gradient(#ffcc4d33,#ffcc4d0a)}
+.chip .av{width:min(64px,14vw);height:min(64px,14vw);font-size:clamp(14px,4vw,24px)}
+.av{position:relative;display:block;flex:none}
+.av .ph{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:3px solid var(--gold);box-shadow:inset 0 -6px 12px #0006,0 4px 10px #0007;display:grid;place-items:center;font:400 1em/1 Bungee,sans-serif;color:#fff;text-shadow:0 2px 0 #0005}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av .hat{position:absolute;width:64%;left:38%;top:-30%;transform:rotate(18deg);pointer-events:none}
+/* cabinet */
+.stage{position:relative;padding-right:58px;margin:8px auto 0;max-width:600px}
+.cab{position:relative;border-radius:34px 34px 22px 22px;padding:16px 16px 20px;background:linear-gradient(160deg,#c2172f,#7c0a1c 55%,#4a0612);box-shadow:0 0 0 4px var(--gold2),0 0 0 7px #6b4306,0 24px 50px #000a,inset 0 2px 0 #ff8a9a66,inset 0 -10px 30px #0006}
+.snowcap{position:absolute;left:-6px;right:-6px;top:-26px;height:46px;pointer-events:none;z-index:3}
+.marq{position:relative;border-radius:22px 22px 12px 12px;background:linear-gradient(#1b0410,#2f0618);padding:18px 14px 14px;box-shadow:inset 0 0 0 3px var(--gold),inset 0 0 22px #000;text-align:center}
+.marq .bulbs{position:absolute;inset:5px;pointer-events:none}
+.bulb{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#ffe9a6;box-shadow:0 0 6px #ffd24a,0 0 12px #ffb000;animation:chase 1.2s infinite}
+.bulb:nth-child(2n){background:#ff8fc0;box-shadow:0 0 6px var(--pink),0 0 12px var(--pink)}
+@keyframes chase{0%,49%{opacity:1}50%,100%{opacity:.18}}
+.fast .bulb{animation-duration:.25s}
+.jp{font:400 clamp(26px,7vw,44px)/1 "Bungee Inline",Bungee,sans-serif;color:var(--gold);text-shadow:0 0 8px #ffcc4d,0 0 22px #ff9a00,0 3px 0 #7a4a00;margin:4px 0 2px}
+.marq small{display:block;font:600 13px/1.3 Sora,sans-serif;color:#ffd9e8;text-shadow:0 0 8px var(--pink)}
+.garl{display:block;width:100%;height:34px;margin:6px 0 -6px}
+.win{margin-top:14px;position:relative;border-radius:18px;padding:12px;background:linear-gradient(#3a2a05,#120c02);box-shadow:inset 0 0 0 3px var(--gold),inset 0 0 0 6px #5c3d06,0 0 30px #ffcc4d33}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative}
+.reel{position:relative;height:186px;overflow:hidden;border-radius:10px;perspective:620px;background:linear-gradient(#bfb6a8,#fffaf0 30%,#fffaf0 70%,#bfb6a8);box-shadow:inset 0 0 0 2px #0008}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(#000c,#0000 32%,#0000 68%,#000c);pointer-events:none}
+.cyl{position:absolute;left:0;right:0;top:50%;height:0;transform-style:preserve-3d}
+.face{position:absolute;left:4px;right:4px;top:-60px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;backface-visibility:hidden;background:#fffaf0;border-top:1px solid #0001;border-bottom:1px solid #0001;color:#3a0614;font:400 13px/1.1 Bungee,sans-serif;text-align:center;padding:0 2px}
+.face .av{width:min(62px,16vw);height:min(62px,16vw);font-size:clamp(16px,4.5vw,26px)}
+.face span{overflow-wrap:normal}
+.face .sn{display:none}
+.payline{position:absolute;left:-6px;right:-6px;top:50%;height:3px;margin-top:-1.5px;background:var(--pink);box-shadow:0 0 8px var(--pink),0 0 18px var(--pink);opacity:.75;pointer-events:none}
+.win.hit .payline{animation:pl .3s 8 alternate;opacity:1}
+@keyframes pl{to{opacity:.1}}
+.win.hit .reel{box-shadow:inset 0 0 0 3px var(--gold),0 0 18px #ffcc4d}
+.tray{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.led{flex:1 1 200px;font:400 15px/1.25 Bungee,sans-serif;color:#7dffb5;background:#04140b;border-radius:10px;padding:10px 12px;box-shadow:inset 0 0 0 2px #0a3a20,inset 0 0 14px #000;text-shadow:0 0 8px #18c46d;min-height:44px}
+.go{touch-action:manipulation;appearance:none;border:0;border-radius:999px;min-height:52px;padding:0 24px;font:400 17px/1 Bungee,sans-serif;color:#3a0614;background:radial-gradient(circle at 50% 30%,#fff2b8,var(--gold) 45%,#d48b00);box-shadow:0 6px 0 #8a5600,0 10px 20px #000a,0 0 18px #ffcc4d88;cursor:pointer}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #8a5600,0 0 18px #ffcc4d88}
+.go:disabled{filter:grayscale(.8) brightness(.6);cursor:not-allowed}
+.go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* lever */
+.lever{position:absolute;right:0;top:44%;width:58px;height:220px;perspective:500px;touch-action:none;cursor:grab;user-select:none}
+.lever .mount{position:absolute;left:0;bottom:0;width:30px;height:62px;border-radius:0 14px 14px 0;background:linear-gradient(90deg,#8a5a00,var(--gold) 40%,#fff1b0 55%,var(--gold2));box-shadow:0 6px 14px #0008}
+.lever .arm{position:absolute;left:16px;bottom:30px;width:22px;height:170px;transform-origin:50% 100%;transform-style:preserve-3d;transform:rotateX(calc(var(--a,0) * 1deg));transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.lever.drag .arm{transition:none}
+.rod{position:absolute;left:6px;right:6px;top:22px;bottom:0;border-radius:6px;background:repeating-linear-gradient(135deg,#fff 0 8px,#e0182d 8px 16px);box-shadow:inset -3px 0 4px #0004}
+.knob{position:absolute;left:-13px;top:-14px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 6%,#ff6a7a 12%,#d0102a 45%,#6a0010);box-shadow:0 6px 14px #0009;transform:rotateX(calc(var(--a,0) * -1deg))}
+.knob::before{content:"";position:absolute;left:17px;top:-8px;width:14px;height:10px;border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,#8a5a00,#ffe27a,#8a5a00)}
+.lever:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
+.pullhint{position:absolute;right:-4px;top:calc(44% - 30px);font:400 12px/1 Bungee,sans-serif;color:var(--gold);text-shadow:0 0 8px #ff9a00;animation:bob 1.2s infinite alternate}
+@keyframes bob{to{transform:translateY(8px)}}
+.pullhint[hidden]{display:none}
+/* result */
+.res{margin:30px auto 0;max-width:520px;text-align:center;border-radius:26px;padding:26px 20px 22px;background:linear-gradient(#0e3a24,#06200f);box-shadow:0 0 0 3px var(--gold),0 0 0 7px #0b2b19,0 0 40px #18c46d55;position:relative}
+.res[hidden]{display:none}
+.res p{margin:0}
+.res .lead{color:#cfeedd;font-size:16px}
+.res .av{width:min(150px,40vw);height:min(150px,40vw);margin:40px auto 14px;font-size:46px}
+.res .nm{font:400 clamp(28px,7vw,40px)/1.05 Bungee,sans-serif;color:#fff;text-shadow:0 0 12px var(--gold),0 0 30px #ff9a00}
+.res .sec{margin-top:10px;color:#ffd9a0;font-size:15px}
+.res .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.ghost{appearance:none;background:#ffffff12;color:var(--ink);border:2px solid #ffffff33;border-radius:999px;min-height:44px;padding:0 18px;font:600 15px Sora,sans-serif;cursor:pointer}
+.ghost:hover{border-color:var(--gold)}
+.ghost:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.res.veil .reveal{filter:blur(18px);opacity:.5}
+.rules{margin:30px auto 0;max-width:560px;color:var(--dim);font-size:14px;text-align:center}
+@media(max-width:600px){
+.who{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.chip{padding:8px 2px;font-size:11.5px;border-radius:14px}
+.stage{padding-right:46px}
+.lever{width:46px;transform:scale(.85);transform-origin:0 50%}
+.cab{padding:12px 10px 14px;border-radius:26px 26px 18px 18px}
+.win{padding:8px}
+.reels{gap:5px}
+.reel{height:166px}
+.face{font-size:11px}
+.go{width:100%}
+}
+@media(max-width:600px){.face .ln{display:none}.face .sn{display:block}}
+@media(max-width:440px){.who{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.chip{flex:0 0 calc((100% - 16px)/3);font-size:13px}.chip .av{width:56px;height:56px;font-size:20px}h1{font-size:clamp(30px,9vw,40px)}.res{padding:22px 14px 18px}}
+@media(prefers-reduced-motion:reduce){.bulb,h1,.pullhint{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<canvas id="fx"></canvas>
+<main>
+<h1>Yılbaşı<br>Çekilişi</h1>
+<p class="sub">Beş kişi, beş hediye. Kolu çek, <b>kime hediye alacağını</b> makine söylesin.</p>
+
+<h2 id="whoT">Sen kimsin?</h2>
+<div class="who" id="who" role="group" aria-labelledby="whoT"></div>
+
+<div class="stage">
+  <div class="cab" id="cab">
+    <svg class="snowcap" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 30 C30 6 60 10 90 20 C120 4 160 6 190 22 C220 8 260 4 300 20 C330 6 370 6 400 22 C430 6 470 8 500 20 C530 4 570 8 600 28 L600 40 C580 46 560 34 540 44 C520 36 500 46 470 38 C440 46 410 36 380 44 C350 38 320 46 300 38 C270 46 240 36 210 44 C180 36 150 46 120 40 C90 46 60 36 40 44 C20 40 8 46 0 40Z" fill="#fff"/>
+      <path d="M0 30 C30 6 60 10 90 20 C120 4 160 6 190 22 C220 8 260 4 300 20 C330 6 370 6 400 22 C430 6 470 8 500 20 C530 4 570 8 600 28" fill="none" stroke="#dbe8ff" stroke-width="3"/>
+    </svg>
+    <div class="marq" id="marq">
+      <div class="bulbs" id="bulbs"></div>
+      <div class="jp" id="jp">JACKPOT 2027</div>
+      <small id="marqS">Girne Gece Kulübü yılbaşı özel makinesi</small>
+      <svg class="garl" id="garl" viewBox="0 0 600 34" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </div>
+    <div class="win" id="win">
+      <div class="reels" id="reels"></div>
+      <div class="payline"></div>
+    </div>
+    <div class="tray">
+      <div class="led" id="led" aria-live="polite">Önce ismini seç.</div>
+      <button class="go" id="go" type="button" disabled>Kolu çek</button>
+    </div>
+  </div>
+  <div class="pullhint" id="hint" hidden>ÇEK</div>
+  <div class="lever" id="lever" role="button" tabindex="0" aria-label="Kolu çek ve çarkı döndür">
+    <div class="mount"></div>
+    <div class="arm"><div class="rod"></div><div class="knob"></div></div>
+  </div>
+</div>
+
+<section class="res" id="res" hidden aria-live="polite">
+  <p class="lead" id="resLead"></p>
+  <div class="reveal">
+    <div id="resAv"></div>
+    <p class="nm" id="resNm"></p>
+  </div>
+  <p class="sec">Kimseye söyleme. Yılbaşına kadar bu bir sır.</p>
+  <div class="row">
+    <button class="ghost" id="hide" type="button">Gizle</button>
+    <button class="ghost" id="other" type="button">Başka biri misin?</button>
+  </div>
+</section>
+
+<p class="rules">Herkes tek bir kişiye hediye alır, herkese tek bir hediye gelir, kimse kendine çıkmaz. Eşleşmeler baştan kilitli: kolu kaç kez çekersen çek, sonucun aynı kalır.</p>
+</main>
+
+<script>
+{
+const P=[
+ {id:'frodo',n:'Mr. Frodo',i:'F',c:['#36d07e','#0b6b3a']},
+ {id:'lilo',n:'Lilo',i:'L',c:['#ff6fae','#b0125a']},
+ {id:'asuman',n:'Asuman Krause',s:'Asuman K.',i:'AK',c:['#ffc54a','#b86e00']},
+ {id:'ariel',n:'Ariel',i:'A',c:['#3fd6f2','#0b6f9a']},
+ {id:'blaze',n:'Blaze Buckhannon',s:'Blaze B.',i:'BB',c:['#ff7a4a','#b3200a']}
+];
+const PHOTOS={};
+const S=[2, 4, 1, 3, 0];
+const giftFor=i=>(i+(((S[i]-2*i-1)*2)%5+5)%5)%5;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hat='<svg class="hat" viewBox="0 0 60 50" aria-hidden="true"><path d="M6 40 C14 18 30 4 50 8 C44 16 42 26 46 38Z" fill="#e0182d"/><path d="M24 12 C34 6 44 5 50 8 C44 14 42 22 44 30Z" fill="#a50d20"/><rect x="2" y="36" width="48" height="12" rx="6" fill="#fff"/><circle cx="51" cy="8" r="7" fill="#fff"/></svg>';
+const av=p=>{const ph=PHOTOS[p.id];return `<span class="av"><span class="ph" style="background:radial-gradient(circle at 35% 30%,${p.c[0]},${p.c[1]})">${ph?`<img src="${ph}" alt="">`:esc(p.i)}</span>${hat}</span>`};
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let me=null,busy=false;
+const KEY='yilbasi-cekilis-2027';
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+
+/* who chips */
+$('who').innerHTML=P.map((p,i)=>`<button class="chip" id="chip-${p.id}" type="button" aria-pressed="false" data-i="${i}">${av(p)}<span>${esc(p.n)}</span></button>`).join('');
+$('who').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||busy)return;pick(+b.dataset.i)});
+function pick(i){
+  me=i;for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed',+b.dataset.i===i);
+  $('go').disabled=false;$('hint').hidden=false;
+  $('led').textContent=`Merhaba ${P[i].n}! Kolu aşağı çek.`;
+  $('res').hidden=true;store.set({...store.get(),me:i});
+}
+
+/* bulbs around marquee */
+{const b=[],n=13;for(let k=0;k<n;k++){b.push([k/(n-1)*100,0],[k/(n-1)*100,100])}for(let k=1;k<4;k++){b.push([0,k*25],[100,k*25])}
+ $('bulbs').innerHTML=b.map(([x,y],k)=>`<span class="bulb" style="left:${x}%;top:${y}%;animation-delay:${(k%2)*.6}s"></span>`).join('')}
+
+/* garland: pine strand + ornaments */
+{let s='',r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;const col=['#e0182d','#ffcc4d','#18c46d','#3fd6f2','#ff2e88'];
+ for(let x=0;x<=600;x+=9){const y=6+Math.sin(x/600*Math.PI*3)**2*12;s+=`<ellipse cx="${x}" cy="${y.toFixed(1)}" rx="9" ry="4" transform="rotate(${(rnd()*80-40).toFixed(0)} ${x} ${y.toFixed(1)})" fill="${rnd()>.5?'#0f7a3f':'#16a052'}"/>`}
+ for(let k=0;k<11;k++){const x=27+k*55,y=6+Math.sin(x/600*Math.PI*3)**2*12+10;s+=`<line x1="${x}" y1="${y-9}" x2="${x}" y2="${y-3}" stroke="#ffcc4d" stroke-width="1.5"/><circle cx="${x}" cy="${y+3}" r="6" fill="${col[k%5]}"/><circle cx="${x-2}" cy="${y+1}" r="1.8" fill="#fff" opacity=".8"/>`}
+ $('garl').innerHTML=s}
+
+/* reels */
+const FN=10,DEG=360/FN,R=Math.round(60/Math.tan(Math.PI/FN));
+$('reels').innerHTML=[0,1,2].map(r=>`<div class="reel"><div class="cyl" id="cyl${r}">${Array.from({length:FN},(_,k)=>{const p=P[(k+r*2)%5];return `<div class="face" style="transform:rotateX(${k*DEG}deg) translateZ(${R}px)">${av(p)}<span class="ln">${esc(p.n)}</span><span class="sn">${esc(p.s||p.n)}</span></div>`}).join('')}</div></div>`).join('');
+const ang=[0,-DEG*1,-DEG*2];
+const setA=r=>{$('cyl'+r).style.transform=`translateZ(-${R}px) rotateX(${ang[r]}deg)`};
+[0,1,2].forEach(setA);
+
+/* sound */
+let ac=null;
+const tone=(f,d,type='square',v=.05,t0=0)=>{if(!ac)return;const t=ac.currentTime+t0,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)};
+const tick=()=>tone(1400+Math.random()*300,.03,'square',.025);
+const thunk=()=>{tone(110,.25,'triangle',.25);tone(70,.3,'sine',.3)};
+const win=()=>{[523,659,784,1047,784,1047,1319].forEach((f,k)=>tone(f,.22,'triangle',.12,k*.11));[1568,2093,2637].forEach((f,k)=>tone(f,.6,'sine',.05,.8+k*.15))};
+
+/* spin */
+const ease=t=>1-(1-t)**4;
+function spinReel(r,target,turns,dur,tease){
+  return new Promise(res=>{
+    const a0=ang[r];let base=a0-360*turns;const tgt=base-(((base+target*DEG)%360)+360)%360;
+    const d=reduce?600:dur,t0=performance.now();let last=Math.floor(a0/DEG);
+    const step=now=>{let t=Math.min(1,(now-t0)/d);let e=ease(t);if(tease&&t>.8){e+=Math.sin((t-.8)/.2*Math.PI)*.0025}
+      ang[r]=a0+(tgt-a0)*e;setA(r);const f=Math.floor(ang[r]/DEG);if(f!==last){last=f;tick()}
+      if(t<1)requestAnimationFrame(step);else{ang[r]=tgt;setA(r);thunk();res()}};
+    requestAnimationFrame(step)})
+}
+async function spin(){
+  if(me===null||busy)return;busy=true;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){ac=null}
+  $('go').disabled=true;$('hint').hidden=true;$('res').hidden=true;$('win').classList.remove('hit');$('marq').classList.add('fast');
+  $('jp').textContent='DÖNÜYOR...';
+  const g=giftFor(me);
+  const lines=['Çark dönüyor...','Kıbrıs şansı devrede...','Neredeyse...','Son çark... nefesini tut!'];
+  $('led').textContent=lines[0];
+  const faceFor=r=>{const ks=[];for(let k=0;k<FN;k++)if((k+r*2)%5===g)ks.push(k);return ks[Math.random()*ks.length|0]};
+  const ps=[spinReel(0,faceFor(0),9,4800),spinReel(1,faceFor(1),12,6400),spinReel(2,faceFor(2),17,9400,true)];
+  setTimeout(()=>$('led').textContent=lines[1],2200);
+  ps[0].then(()=>$('led').textContent=lines[2]);
+  ps[1].then(()=>$('led').textContent=lines[3]);
+  await Promise.all(ps);
+  $('marq').classList.remove('fast');$('win').classList.add('hit');$('jp').textContent='JACKPOT!';
+  $('led').textContent=`Eşleşme bulundu: ${P[g].n}`;
+  win();confetti();show(g);store.set({me,done:true});
+  busy=false;$('go').disabled=false;$('go').textContent='Tekrar çevir';
+}
+function show(g){
+  $('resLead').textContent=`${P[me].n}, hediyeni alacağın kişi:`;
+  $('resAv').innerHTML=av(P[g]);$('resNm').textContent=P[g].n;
+  $('res').hidden=false;$('res').classList.remove('veil');$('hide').textContent='Gizle';
+  setTimeout(()=>$('res').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}),400);
+}
+$('go').addEventListener('click',()=>{pullAnim();spin()});
+$('hide').addEventListener('click',()=>{const v=$('res').classList.toggle('veil');$('hide').textContent=v?'Göster':'Gizle'});
+$('other').addEventListener('click',()=>{me=null;$('res').hidden=true;$('go').disabled=true;$('go').textContent='Kolu çek';$('hint').hidden=true;$('jp').textContent='JACKPOT 2027';$('win').classList.remove('hit');for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed','false');$('led').textContent='Önce ismini seç.';store.set({});window.scrollTo({top:0,behavior:'smooth'})});
+
+/* lever drag */
+const lv=$('lever');
+const setLv=a=>lv.style.setProperty('--a',a);
+function pullAnim(){setLv(165);setTimeout(()=>setLv(0),380)}
+let dy0=null,moved=false;
+lv.addEventListener('pointerdown',e=>{if(busy)return;dy0=e.clientY;moved=false;lv.classList.add('drag');lv.setPointerCapture(e.pointerId)});
+lv.addEventListener('pointermove',e=>{if(dy0===null)return;const a=Math.max(0,Math.min(165,(e.clientY-dy0)*1.3));if(a>6)moved=true;setLv(a)});
+const up=e=>{if(dy0===null)return;lv.classList.remove('drag');const a=parseFloat(lv.style.getPropertyValue('--a'))||0;dy0=null;
+  if(me===null){setLv(0);$('led').textContent='Önce ismini seç, sonra kolu çek.';return}
+  if(!moved||a>90){setLv(165);setTimeout(()=>setLv(0),300);spin()}else setLv(0)};
+lv.addEventListener('pointerup',up);lv.addEventListener('pointercancel',up);
+lv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(me===null){$('led').textContent='Önce ismini seç, sonra kolu çek.';return}pullAnim();spin()}});
+
+/* snow */
+const sc=$('snow'),sx=sc.getContext('2d');let fl=[];
+const sizeC=c=>{c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio};
+const initSnow=()=>{sizeC(sc);fl=Array.from({length:Math.min(140,innerWidth/6|0)},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,r:(Math.random()*2.4+.6)*devicePixelRatio,s:Math.random()*.7+.3,w:Math.random()*6}))};
+initSnow();addEventListener('resize',initSnow);
+const snow=()=>{sx.clearRect(0,0,sc.width,sc.height);sx.fillStyle='rgba(255,255,255,.85)';
+  for(const f of fl){f.y+=f.s*devicePixelRatio;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>sc.height){f.y=-5;f.x=Math.random()*sc.width}sx.beginPath();sx.arc(f.x,f.y,f.r,0,7);sx.fill()}
+  requestAnimationFrame(snow)};
+if(!reduce)snow();
+
+/* confetti */
+const fc=$('fx'),fxx=fc.getContext('2d');
+function confetti(){
+  if(reduce)return;sizeC(fc);const cols=['#ffcc4d','#e0182d','#18c46d','#ff2e88','#ffffff','#3fd6f2'];
+  const W=fc.width,H=fc.height;const ps=Array.from({length:220},(_,k)=>({x:W*(k%2?.15:.85),y:H*.55,vx:(k%2?1:-1)*(Math.random()*9+3)*devicePixelRatio,vy:-(Math.random()*16+8)*devicePixelRatio,g:.35*devicePixelRatio,s:(Math.random()*6+4)*devicePixelRatio,a:Math.random()*6,va:Math.random()*.3-.15,c:cols[k%cols.length]}));
+  const t0=performance.now();
+  const fr=now=>{fxx.clearRect(0,0,W,H);for(const p of ps){p.vy+=p.g;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;fxx.save();fxx.translate(p.x,p.y);fxx.rotate(p.a);fxx.fillStyle=p.c;fxx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);fxx.restore()}
+    if(now-t0<4200)requestAnimationFrame(fr);else fxx.clearRect(0,0,W,H)};
+  requestAnimationFrame(fr);
+}
+
+/* restore */
+const st=store.get();if(Number.isInteger(st.me)&&P[st.me]){pick(st.me);if(st.done){const g=giftFor(st.me);show(g);$('go').textContent='Tekrar çevir';$('jp').textContent='JACKPOT!';$('led').textContent=`Senin eşleşmen: ${P[g].n}`}}
+}
+</script>
+</body>
+</html>
