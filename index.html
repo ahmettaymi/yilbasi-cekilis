@@ -99,7 +99,9 @@ h2{font:400 18px/1.2 Bungee,sans-serif;margin:0 0 12px;color:var(--gold);text-al
 .ghost:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .res.veil .reveal{filter:blur(18px);opacity:.5}
 .sub.left{color:#7dffb5;font:400 14px/1.3 Bungee,sans-serif;margin:-4px 0 12px;text-shadow:0 0 8px #18c46d}
-.chip.done{position:relative}
+.chip.done,.chip.taken{position:relative}
+.chip.taken::after{content:"Alındı";position:absolute;top:6px;left:6px;font:400 10px/1 Bungee,sans-serif;color:#22040f;background:#e8bfc8;border-radius:999px;padding:4px 6px}
+.chip.off{opacity:.4;filter:grayscale(.6)}
 .chip.done::after{content:"Çekti";position:absolute;top:6px;left:6px;font:400 10px/1 Bungee,sans-serif;color:#04140b;background:#7dffb5;border-radius:999px;padding:4px 6px;box-shadow:0 0 8px #18c46d}
 .rules{margin:30px auto 0;max-width:560px;color:var(--dim);font-size:14px;text-align:center}
 @media(max-width:600px){
@@ -174,6 +176,11 @@ h2{font:400 18px/1.2 Bungee,sans-serif;margin:0 0 12px;color:var(--gold);text-al
   </div>
 </div>
 
+<div class="modal" id="clm" hidden role="dialog" aria-modal="true" aria-labelledby="clmT"><div>
+<h2 id="clmT">Sen misin?</h2>
+<p id="clmP"></p>
+<div class="row"><button class="go" id="clmYes" type="button">Evet, benim</button><button class="ghost" id="clmNo" type="button">Hayır</button></div>
+</div></div>
 <div class="modal" id="rst" hidden role="dialog" aria-modal="true" aria-labelledby="rstT"><div>
 <h2 id="rstT">Çekilişi sıfırla?</h2>
 <p id="rstP">Herkesin sonucu silinir, havuz baştan dolar.</p>
@@ -188,11 +195,10 @@ h2{font:400 18px/1.2 Bungee,sans-serif;margin:0 0 12px;color:var(--gold);text-al
   <p class="sec">Kimseye söyleme. Yılbaşına kadar bu bir sır.</p>
   <div class="row">
     <button class="ghost" id="hide" type="button">Gizle</button>
-    <button class="ghost" id="other" type="button">Başka biri misin?</button>
   </div>
 </section>
 
-<p class="rules">Kolu çektiğin anda havuzdan rastgele biri çekilir ve senin adına kilitlenir; çekilen kişi havuzdan düşer. Kimse kendine çıkmaz, herkese tek bir hediye gelir. Sonucunu yalnızca sen, kendi telefonundan görürsün; tam listeyi kimse göremez.</p>
+<p class="rules">Kolu çektiğin anda havuzdan rastgele biri çekilir ve senin adına kilitlenir; çekilen kişi havuzdan düşer. Kimse kendine çıkmaz, herkese tek bir hediye gelir. İsmini seçince telefonun sana kilitlenir; başkası senin yerine çekemez, sonucunu yalnızca sen kendi telefonundan görürsün.</p>
 <section class="hearth" aria-labelledby="hT">
 <h2 id="hT">Şömine başı</h2>
 <p>Hediyeler yılbaşı gecesi burada açılacak. Çoraplara dokunursan sallanırlar.</p>
@@ -211,27 +217,35 @@ const P=[
 ];
 const PHOTOS={};
 const API='https://yilbasi-cekilis.ahmettaymi.workers.dev';
-const api=async(path,body)=>{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);try{const r=await fetch(API+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ctl.signal}:{signal:ctl.signal,cache:'no-store'});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(tm)}};
-let drawn=new Set();
-const markDrawn=()=>{for(const b of document.querySelectorAll('.chip'))b.classList.toggle('done',drawn.has(+b.dataset.i))};
-const refresh=async()=>{try{const s=await api('/state');drawn=new Set(s.drawn);markDrawn();const left=P.length-drawn.size;$('left').textContent=left?`${drawn.size} kişi çekti, ${left} kişi kaldı.`:'Herkes çekti. Çekiliş tamam!'}catch(e){$('left').textContent='Bağlantı kurulamadı, sayfayı yenile.'}};
+const api=async(path,body)=>{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);try{const r=await fetch(API+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ctl.signal}:{signal:ctl.signal,cache:'no-store'});if(!r.ok)throw new Error(String(r.status));return await r.json()}finally{clearTimeout(tm)}};
+let drawn=new Set(),claimed=new Set();
+const lockOf=()=>{const l=store.get().lock;return l&&Number.isInteger(l.me)&&P[l.me]&&l.tok?l:null};
+const markDrawn=()=>{const l=lockOf();for(const b of document.querySelectorAll('.chip')){const i=+b.dataset.i;b.classList.toggle('done',drawn.has(i));b.classList.toggle('taken',!drawn.has(i)&&claimed.has(i)&&!(l&&l.me===i));b.classList.toggle('off',!!l&&l.me!==i)}};
+const refresh=async()=>{try{const s=await api('/state');drawn=new Set(s.drawn);claimed=new Set(s.claimed||[]);markDrawn();const left=P.length-drawn.size;$('left').textContent=left?`${drawn.size} kişi çekti, ${left} kişi kaldı.`:'Herkes çekti. Çekiliş tamam!'}catch(e){$('left').textContent='Bağlantı kurulamadı, sayfayı yenile.'}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hat='<svg class="hat" viewBox="0 0 60 50" aria-hidden="true"><path d="M6 40 C14 18 30 4 50 8 C44 16 42 26 46 38Z" fill="#e0182d"/><path d="M24 12 C34 6 44 5 50 8 C44 14 42 22 44 30Z" fill="#a50d20"/><rect x="2" y="36" width="48" height="12" rx="6" fill="#fff"/><circle cx="51" cy="8" r="7" fill="#fff"/></svg>';
 const av=p=>{const ph=PHOTOS[p.id];return `<span class="av"><span class="ph" style="background:radial-gradient(circle at 35% 30%,${p.c[0]},${p.c[1]})">${ph?`<img src="${ph}" alt="">`:esc(p.i)}</span>${hat}</span>`};
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let me=null,busy=false;
-const KEY='yilbasi-cekilis-2027-v2';
+const KEY='yilbasi-cekilis-2027-v3';
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
 
 /* who chips */
 $('who').innerHTML=P.map((p,i)=>`<button class="chip" id="chip-${p.id}" type="button" aria-pressed="false" data-i="${i}">${av(p)}<span>${esc(p.n)}</span></button>`).join('');
-$('who').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||busy)return;pick(+b.dataset.i)});
+$('who').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||busy)return;const i=+b.dataset.i,l=lockOf();
+  if(l){if(i===l.me)pick(i);else $('led').textContent=`Bu telefon ${P[l.me].n} adına kilitli. Başka isim seçilemez.`;return}
+  if(claimed.has(i)){$('led').textContent=`${P[i].n} başka bir telefonda seçildi.`;return}
+  $('clmT').textContent=`Sen ${P[i].n} misin?`;$('clmP').textContent='Bu telefon senin adına kilitlenecek. Sonra başka bir isim seçilemez.';$('clmYes').disabled=false;$('clmYes').dataset.i=i;$('clm').hidden=false;$('clmNo').focus()});
+$('clmNo').addEventListener('click',()=>{$('clm').hidden=true});
+$('clmYes').addEventListener('click',async()=>{const i=+$('clmYes').dataset.i;$('clmYes').disabled=true;$('clmP').textContent='Kilitleniyor...';
+  try{const r=await api('/claim',{me:i});store.set({lock:{me:i,tok:r.tok}});claimed.add(i);$('clm').hidden=true;markDrawn();pick(i)}
+  catch(e){if(e.message==='409'){claimed.add(i);markDrawn();$('clm').hidden=true;$('led').textContent=`${P[i].n} başka bir telefonda seçildi.`}else{$('clmP').textContent='Bağlantı olmadı, tekrar dene.';$('clmYes').disabled=false}}});
 function pick(i){
   me=i;for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed',+b.dataset.i===i);
   $('go').disabled=false;$('hint').hidden=false;
-  $('led').textContent=drawn.has(i)?`${P[i].n} zaten çekti. Sonucu yalnızca çeken kişinin telefonunda görünür.`:`Merhaba ${P[i].n}! Kolu aşağı çek.`;
-  $('res').hidden=true;store.set({...store.get(),me:i});
+  $('led').textContent=`Merhaba ${P[i].n}! Kolu aşağı çek.`;
+  $('res').hidden=true;
 }
 
 /* bulbs around marquee */
@@ -279,10 +293,11 @@ async function spin(){
   $('go').disabled=true;$('hint').hidden=true;$('res').hidden=true;$('win').classList.remove('hit');$('marq').classList.add('fast');
   $('jp').textContent='DÖNÜYOR...';$('led').textContent='Havuz karıştırılıyor...';
   let g;
-  const sv=store.get(),tok=sv.toks&&sv.toks[me];let hidden=false;
-  try{const r=await api('/draw',{me,tok});if(r.hidden)hidden=true;else{g=r.to;if(!Number.isInteger(g)||!P[g])throw new Error('bad');store.set({...store.get(),toks:{...(store.get().toks||{}),[me]:r.tok}})}}
-  catch(e){hidden=null;$('led').textContent='Bağlantı olmadı, tekrar kolu çek.';$('marq').classList.remove('fast');$('jp').textContent='JACKPOT 2027';busy=false;$('go').disabled=false;return}
-  if(hidden){$('led').textContent=`${P[me].n} çekilişini yaptı. Sonucu yalnızca kendi telefonundan görebilir.`;$('marq').classList.remove('fast');$('jp').textContent='JACKPOT 2027';busy=false;$('go').disabled=false;drawn.add(me);markDrawn();return}
+  const l=lockOf();
+  const stop=m=>{$('led').textContent=m;$('marq').classList.remove('fast');$('jp').textContent='JACKPOT 2027';busy=false;$('go').disabled=me===null};
+  if(!l||l.me!==me){stop('Önce ismini seç.');return}
+  try{const r=await api('/draw',{me,tok:l.tok});g=r.to;if(!Number.isInteger(g)||!P[g])throw new Error('bad')}
+  catch(e){if(e.message==='403'){store.set({});me=null;for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed','false');refresh();stop('Çekiliş sıfırlanmış. İsmini tekrar seç.')}else stop('Bağlantı olmadı, tekrar kolu çek.');return}
   const lines=['Çark dönüyor...','Kıbrıs şansı devrede...','Neredeyse...','Son çark... nefesini tut!'];
   $('led').textContent=lines[0];
   const faceFor=r=>{const ks=[];for(let k=0;k<FN;k++)if((k+r*2)%5===g)ks.push(k);return ks[Math.random()*ks.length|0]};
@@ -293,8 +308,8 @@ async function spin(){
   await Promise.all(ps);
   $('marq').classList.remove('fast');$('win').classList.add('hit');$('jp').textContent='JACKPOT!';
   $('led').textContent=`Eşleşme bulundu: ${P[g].n}`;
-  win();confetti();show(g);store.set({...store.get(),me,to:g});drawn.add(me);markDrawn();refresh();
-  busy=false;$('go').disabled=false;$('go').textContent='Tekrar çevir';
+  win();confetti();show(g);store.set({...store.get(),to:g});drawn.add(me);markDrawn();refresh();
+  busy=false;$('go').disabled=false;$('go').textContent='Tekrar göster';
 }
 function show(g){
   $('resLead').textContent=`${P[me].n}, hediyeni alacağın kişi:`;
@@ -304,7 +319,6 @@ function show(g){
 }
 $('go').addEventListener('click',()=>{pullAnim();spin()});
 $('hide').addEventListener('click',()=>{const v=$('res').classList.toggle('veil');$('hide').textContent=v?'Göster':'Gizle'});
-$('other').addEventListener('click',()=>{me=null;$('res').hidden=true;$('go').disabled=true;$('go').textContent='Kolu çek';$('hint').hidden=true;$('jp').textContent='JACKPOT 2027';$('win').classList.remove('hit');for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed','false');$('led').textContent='Önce ismini seç.';store.set({toks:store.get().toks||{}});window.scrollTo({top:0,behavior:'smooth'})});
 
 /* lever drag */
 const lv=$('lever');
@@ -394,7 +408,11 @@ function confetti(){
 }
 
 /* restore */
-refresh().then(()=>{const st=store.get();if(Number.isInteger(st.me)&&P[st.me]){pick(st.me);if(Number.isInteger(st.to)&&P[st.to]&&drawn.has(st.me)){show(st.to);$('go').textContent='Tekrar çevir';$('jp').textContent='JACKPOT!';$('led').textContent=`Senin eşleşmen: ${P[st.to].n}`}}});
+refresh().then(async()=>{const l=lockOf();if(!l)return;
+  try{const c=await api('/check',{me:l.me,tok:l.tok});
+    if(!c.ok){store.set({});markDrawn();$('led').textContent='Çekiliş sıfırlanmış. İsmini seç.';return}
+    pick(l.me);if(Number.isInteger(c.to)&&P[c.to]){show(c.to);$('go').textContent='Tekrar göster';$('jp').textContent='JACKPOT!';$('led').textContent=`Senin eşleşmen: ${P[c.to].n}`}}
+  catch(e){pick(l.me)}});
 setInterval(()=>{if(!busy&&!document.hidden)refresh()},20000);
 }
 </script>
