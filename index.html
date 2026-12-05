@@ -192,7 +192,7 @@ h2{font:400 18px/1.2 Bungee,sans-serif;margin:0 0 12px;color:var(--gold);text-al
   </div>
 </section>
 
-<p class="rules">Kolu çektiğin anda havuzdan rastgele biri çekilir ve senin adına kilitlenir; çekilen kişi havuzdan düşer. Kimse kendine çıkmaz, herkese tek bir hediye gelir.</p>
+<p class="rules">Kolu çektiğin anda havuzdan rastgele biri çekilir ve senin adına kilitlenir; çekilen kişi havuzdan düşer. Kimse kendine çıkmaz, herkese tek bir hediye gelir. Sonucunu yalnızca sen, kendi telefonundan görürsün; tam listeyi kimse göremez.</p>
 <section class="hearth" aria-labelledby="hT">
 <h2 id="hT">Şömine başı</h2>
 <p>Hediyeler yılbaşı gecesi burada açılacak. Çoraplara dokunursan sallanırlar.</p>
@@ -230,7 +230,7 @@ $('who').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b
 function pick(i){
   me=i;for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed',+b.dataset.i===i);
   $('go').disabled=false;$('hint').hidden=false;
-  $('led').textContent=drawn.has(i)?`${P[i].n}, sen zaten çektin. Kolu çekersen sonucunu tekrar görürsün.`:`Merhaba ${P[i].n}! Kolu aşağı çek.`;
+  $('led').textContent=drawn.has(i)?`${P[i].n} zaten çekti. Sonucu yalnızca çeken kişinin telefonunda görünür.`:`Merhaba ${P[i].n}! Kolu aşağı çek.`;
   $('res').hidden=true;store.set({...store.get(),me:i});
 }
 
@@ -279,8 +279,10 @@ async function spin(){
   $('go').disabled=true;$('hint').hidden=true;$('res').hidden=true;$('win').classList.remove('hit');$('marq').classList.add('fast');
   $('jp').textContent='DÖNÜYOR...';$('led').textContent='Havuz karıştırılıyor...';
   let g;
-  try{const r=await api('/draw',{me});g=r.to;if(!Number.isInteger(g)||!P[g])throw new Error('bad')}
-  catch(e){$('led').textContent='Bağlantı olmadı, tekrar kolu çek.';$('marq').classList.remove('fast');$('jp').textContent='JACKPOT 2027';busy=false;$('go').disabled=false;return}
+  const sv=store.get(),tok=sv.toks&&sv.toks[me];let hidden=false;
+  try{const r=await api('/draw',{me,tok});if(r.hidden)hidden=true;else{g=r.to;if(!Number.isInteger(g)||!P[g])throw new Error('bad');store.set({...store.get(),toks:{...(store.get().toks||{}),[me]:r.tok}})}}
+  catch(e){hidden=null;$('led').textContent='Bağlantı olmadı, tekrar kolu çek.';$('marq').classList.remove('fast');$('jp').textContent='JACKPOT 2027';busy=false;$('go').disabled=false;return}
+  if(hidden){$('led').textContent=`${P[me].n} çekilişini yaptı. Sonucu yalnızca kendi telefonundan görebilir.`;$('marq').classList.remove('fast');$('jp').textContent='JACKPOT 2027';busy=false;$('go').disabled=false;drawn.add(me);markDrawn();return}
   const lines=['Çark dönüyor...','Kıbrıs şansı devrede...','Neredeyse...','Son çark... nefesini tut!'];
   $('led').textContent=lines[0];
   const faceFor=r=>{const ks=[];for(let k=0;k<FN;k++)if((k+r*2)%5===g)ks.push(k);return ks[Math.random()*ks.length|0]};
@@ -291,7 +293,7 @@ async function spin(){
   await Promise.all(ps);
   $('marq').classList.remove('fast');$('win').classList.add('hit');$('jp').textContent='JACKPOT!';
   $('led').textContent=`Eşleşme bulundu: ${P[g].n}`;
-  win();confetti();show(g);store.set({me,to:g});drawn.add(me);markDrawn();refresh();
+  win();confetti();show(g);store.set({...store.get(),me,to:g});drawn.add(me);markDrawn();refresh();
   busy=false;$('go').disabled=false;$('go').textContent='Tekrar çevir';
 }
 function show(g){
@@ -302,7 +304,7 @@ function show(g){
 }
 $('go').addEventListener('click',()=>{pullAnim();spin()});
 $('hide').addEventListener('click',()=>{const v=$('res').classList.toggle('veil');$('hide').textContent=v?'Göster':'Gizle'});
-$('other').addEventListener('click',()=>{me=null;$('res').hidden=true;$('go').disabled=true;$('go').textContent='Kolu çek';$('hint').hidden=true;$('jp').textContent='JACKPOT 2027';$('win').classList.remove('hit');for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed','false');$('led').textContent='Önce ismini seç.';store.set({});window.scrollTo({top:0,behavior:'smooth'})});
+$('other').addEventListener('click',()=>{me=null;$('res').hidden=true;$('go').disabled=true;$('go').textContent='Kolu çek';$('hint').hidden=true;$('jp').textContent='JACKPOT 2027';$('win').classList.remove('hit');for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed','false');$('led').textContent='Önce ismini seç.';store.set({toks:store.get().toks||{}});window.scrollTo({top:0,behavior:'smooth'})});
 
 /* lever drag */
 const lv=$('lever');
